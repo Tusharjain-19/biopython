@@ -26,7 +26,7 @@ class MyThread extends Thread {
         }
     }
 
-    void mySuspend() {
+    synchronized void mySuspend() {
         suspended = true;
     }
 
@@ -58,10 +58,10 @@ public class Program10 {
         t1.mySuspend();
         System.out.println("T1 suspended");
         Thread.sleep(500);
-        t1.myResume();
         System.out.println("T1 resumed");
-        t2.myStop();
+        t1.myResume();
         System.out.println("T2 stop requested");
+        t2.myStop();
         t1.join();
         t2.join();
         t3.join();
